@@ -210,14 +210,20 @@ function draw() {
     if (f.x < x0 - 100 || f.x > x1 + 100 || f.y < y0 - 100 || f.y > y1 + 100) continue;
     g.save(); g.translate(f.x, f.y);
     g.fillStyle = 'rgba(60,30,10,.3)'; g.beginPath(); g.ellipse(0, r * .8, r * .9, r * .35, 0, 0, TAU); g.fill();
-    g.globalAlpha = f.inv > 0 ? 0.5 : 1;
     if (f.dashT > 0) {
-      g.strokeStyle = 'rgba(255,240,200,.75)'; g.lineWidth = r * .8; g.lineCap = 'round';
-      g.beginPath(); g.moveTo(-Math.cos(f.ang) * r * 2, -Math.sin(f.ang) * r * 2); g.lineTo(0, 0); g.stroke();
+      const ca = Math.cos(f.ang), sa = Math.sin(f.ang);
+      for (let k = 0; k < 6; k++) {
+        const d = r * (.7 + k * .45), w = Math.max(2, r * (.34 - k * .05)), off = Math.sin(S.t * 45 + k * 1.7) * r * .12;
+        g.fillStyle = k < 2 ? '#f2c230' : k < 4 ? '#e8742a' : '#c8361e';
+        g.globalAlpha = .9 - k * .1;
+        g.beginPath(); g.arc(-ca * d - sa * off, -sa * d + ca * off, w, 0, TAU); g.fill();
+      }
+      g.globalAlpha = 1;
     }
+    g.globalAlpha = (f.inv > 0 && Math.floor(S.t * 10) % 2) ? .45 : 1;
     g.save(); g.rotate(Math.sin(f.wob) * .12);
     g.font = r * 2.1 + 'px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
-    g.fillText(E.emo, 0, 0); g.restore();
+    g.fillText(E.emo, 0, 0); g.restore(); g.globalAlpha = 1;
     g.font = '700 15px "Barlow Condensed",sans-serif'; g.lineWidth = 3; g.strokeStyle = '#f6ead0'; g.fillStyle = '#2b1a0e'; g.lineJoin = 'round';
     const lab = f.name + ' · ' + (f.evo + 1); g.strokeText(lab, 0, -r - 10); g.fillText(lab, 0, -r - 10);
     g.restore();
