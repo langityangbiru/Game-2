@@ -1,5 +1,6 @@
 (() => {
 'use strict';
+const DASH_SPD = 800, DASH_CD = 1.1; // dash sama untuk semua evolusi
 const W = 3200, H = 2000, NB = 30, MAXO = 420, TAU = Math.PI * 2;
 const $ = id => document.getElementById(id), cv = $('c'), g = cv.getContext('2d');
 const mm = $('mini'), mg = mm.getContext('2d');
@@ -81,11 +82,11 @@ function move(f, dt) {
   f.inv = Math.max(0, f.inv - dt); f.dcd -= dt; f.scd -= dt;
   const m = Math.hypot(f.mx, f.my);
   if (m > .05) { let d = ((Math.atan2(f.my, f.mx) - f.ang + Math.PI) % TAU + TAU) % TAU - Math.PI; f.ang += d * Math.min(1, E.turn * dt); }
-  if (f.wd && f.dcd <= 0 && f.dashT <= 0) { f.dashT = .26; f.dcd = E.dcd; if (!f.bot) Snd.play('dash'); }
+  if (f.wd && f.dcd <= 0 && f.dashT <= 0) { f.dashT = .26; f.dcd = DASH_CD; if (!f.bot) Snd.play('dash'); }
   f.wd = false;
   if (f.ws) { if (f.evo >= 7 && f.scd <= 0) shock(f); f.ws = false; }
   if (f.dashT > 0) {
-    f.dashT -= dt; f.vx = Math.cos(f.ang) * E.spd * 3.2; f.vy = Math.sin(f.ang) * E.spd * 3.2; strike(f, E);
+    f.dashT -= dt; f.vx = Math.cos(f.ang) * DASH_SPD; f.vy = Math.sin(f.ang) * DASH_SPD; strike(f, E);
   } else {
     const k = Math.min(1, E.turn * dt * .8);
     f.vx += (f.mx * E.spd - f.vx) * k; f.vy += (f.my * E.spd - f.vy) * k;
@@ -220,7 +221,6 @@ function draw() {
       }
       g.globalAlpha = 1;
     }
-    g.globalAlpha = (f.inv > 0 && Math.floor(S.t * 10) % 2) ? .45 : 1;
     g.save(); g.rotate(Math.sin(f.wob) * .12);
     g.font = r * 2.1 + 'px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
     g.fillText(E.emo, 0, 0); g.restore(); g.globalAlpha = 1;
@@ -298,4 +298,4 @@ const go = () => { Snd.init(); const n = $('name').value.trim(); try { localStor
 $('play').onclick = go; $('again').onclick = go;
 $('name').addEventListener('keydown', e => { if (e.key === 'Enter') go(); e.stopPropagation(); });
 })();
-  
+                                                                        
