@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Food Fighter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<div id="hud" hidden>
+  <div id="tl" class="panel"><b id="kills">Kill 0</b><canvas id="mini" width="120" height="76"></canvas></div>
+  <div id="tc" class="panel">
+    <div id="fname">Kacang Goreng</div>
+    <div id="bar"><i id="barfill"></i></div>
+    <div id="evo">Evo 1/15</div>
+    <div id="perk"></div>
+  </div>
+  <div id="tr"><div class="panel"><ol id="lb"></ol></div><div id="feed"></div></div>
+  <div id="util"><button id="mute" aria-label="Suara">🔊</button><button id="fs" aria-label="Layar penuh">⛶</button></div>
+  <div id="stick"><i id="knob"></i></div>
+  <button id="bSkill" class="act">SKILL</button>
+  <button id="bDash" class="act">DASH</button>
+</div>
+
+<section id="start" class="screen">
+  <div class="card">
+    <h1>Food Fighter</h1>
+    <p>Satu sentuhan, langsung gosong. Kumpulkan bumbu, naik sampai Raja Kuliner.</p>
+    <input id="name" maxlength="14" placeholder="Nama chef kamu" autocomplete="off">
+    <button id="play" class="big">Main</button>
+    <p class="hint">Geser kiri untuk jalan. Dash menyerang. Skill (E) aktif mulai Evo 8. Di laptop: WASD, Space/Shift, E.</p>
+  </div>
+  <div class="card"><h2>15 Tahap Evolusi</h2><ol id="evolist"></ol></div>
+</section>
+
+<section id="over" class="screen" hidden>
+  <div class="card">
+    <h1 id="ovTitle">Gosong!</h1>
+    <p id="ovInfo"></p>
+    <button id="again" class="big">Main Lagi</button>
+  </div>
+</section>
+
+<div id="rotate"><div class="card"><h2>Putar HP kamu</h2><p>Food Fighter dimainkan dalam mode landscape.</p></div></div>
+
+<script src="js/evolutions.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
