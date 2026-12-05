@@ -213,17 +213,17 @@ function draw() {
     g.fillStyle = 'rgba(60,30,10,.3)'; g.beginPath(); g.ellipse(0, r * .8, r * .9, r * .35, 0, 0, TAU); g.fill();
     if (f.dashT > 0) {
       const ca = Math.cos(f.ang), sa = Math.sin(f.ang);
-      for (let k = 0; k < 6; k++) {
-        const d = r * (.7 + k * .45), w = Math.max(2, r * (.34 - k * .05)), off = Math.sin(S.t * 45 + k * 1.7) * r * .12;
+      for (let k = 0; k < 5; k++) {
+        const d = r * (.9 + k * .4), w = Math.max(1.5, r * (.2 - k * .035)), off = Math.sin(S.t * 45 + k * 1.7) * r * .12;
         g.fillStyle = k < 2 ? '#f2c230' : k < 4 ? '#e8742a' : '#c8361e';
-        g.globalAlpha = .9 - k * .1;
+        g.globalAlpha = .5 - k * .08;
         g.beginPath(); g.arc(-ca * d - sa * off, -sa * d + ca * off, w, 0, TAU); g.fill();
       }
       g.globalAlpha = 1;
     }
     g.save(); g.rotate(Math.sin(f.wob) * .12);
     g.font = r * 2.1 + 'px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
-    g.fillText(E.emo, 0, 0); g.restore(); g.globalAlpha = 1;
+    g.fillStyle = '#000'; g.globalAlpha = 1; g.fillText(E.emo, 0, 0); g.restore();
     g.font = '700 15px "Barlow Condensed",sans-serif'; g.lineWidth = 3; g.strokeStyle = '#f6ead0'; g.fillStyle = '#2b1a0e'; g.lineJoin = 'round';
     const lab = f.name + ' · ' + (f.evo + 1); g.strokeText(lab, 0, -r - 10); g.fillText(lab, 0, -r - 10);
     g.restore();
@@ -298,4 +298,4 @@ const go = () => { Snd.init(); const n = $('name').value.trim(); try { localStor
 $('play').onclick = go; $('again').onclick = go;
 $('name').addEventListener('keydown', e => { if (e.key === 'Enter') go(); e.stopPropagation(); });
 })();
-                                                                        
+         
